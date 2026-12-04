@@ -346,6 +346,21 @@
       ]
     },
     {
+      "@id": "m4ml:MLModel",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "Class to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Equivalent class to fair4ml:MLModel.</h4><p>Used here only to make schema visualization possible in DDE. The same class fair4ml:MLModel is used, we only add some properties. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
+      "rdfs:label": "MLModel",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      },
+      "owl:equivalentClass": { 
+        "@id": "fair4ml:MLModel"
+      },
+      "schemaVersion": [
+        "https://schema.org/docs/releases.html#v30.1"
+      ]
+    },
+    {
       "@id": "m4ml:sourcePlatform",
       "@type": "rdf:Property",
       "rdfs:comment": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
