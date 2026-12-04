@@ -28,7 +28,7 @@
     {
       "@id": "m4ml:sourcePlatform",
       "@type": "rdf:Property",
-      "rdfs:comment": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
+      "rdfs:comment": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life).",
       "rdfs:label": "sourcePlatform",
       "schema:domainIncludes": {
         "@id": "m4ml:MLModel"
@@ -173,7 +173,7 @@
     {
       "@id": "m4ml:adaptationTechniques",
       "@type": "rdf:Property",
-      "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training)..",
+      "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
       "rdfs:label": "adaptationTechniques",
       "schema:domainIncludes": {
         "@id": "m4ml:MLModel"
