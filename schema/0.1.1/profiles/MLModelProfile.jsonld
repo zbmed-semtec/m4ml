@@ -14,17 +14,16 @@
     {
       "@id": "m4mlProfile:MLModel",
       "@type": "rdfs:Class",
-      "rdfs:comment": "Profile to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Profile for class fair4ml:MLModel.</h4><p>Profile provided here only to make schema visualization possible in DDE. The profile adds marginality and cardinality rules. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
+      "rdfs:comment": "Profile to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Profile for class fair4ml:MLModel and m4ml:MLModel.</h4><p>Profile provided here to make schema visualization possible in DDE and facilitate usage in MLentory. The profile adds marginality and cardinality rules. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a> and the staging area m4ml</p>.",
       "rdfs:label": "MLModel",
-      "rdfs:subClassOf": [
-        {"@id": "fair4ml:MLModel"},
-        {"@id": "m4ml:MLModel"}
-      ],
+      "rdfs:subClassOf": {
+        "@id": "m4ml:MLModel"
+      },
       "$validation": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
-          "codemeta:readme": {
+          "readme": {
             "description": "Link to software Readme file.",
             "owl:cardinality": "one"
           },
@@ -32,7 +31,7 @@
             "description": "A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example.",
             "owl:cardinality": "many"
           },
-          "codemeta:referencePublication": {
+          "referencePublication": {
             "description": "An academic publication related to the software.",
             "owl:cardinality": "many"
           },
@@ -40,47 +39,47 @@
             "description": "Description of what changed in this version.",
             "owl:cardinality": "one"
           },
-          "codemeta:developmentStatus": {
+          "developmentStatus": {
             "description": "Description of development status, e.g. Active, inactive, suspended. See repostatus.org.",
             "owl:cardinality": "one"
           },
-          "m4ml:adaptationTechniques": {
+          "adaptationTechniques": {
             "description": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training)..",
             "owl:cardinality": "many"
           },
-          "m4ml:applicationDomain": {
+          "applicationDomain": {
             "description": "Subject-matter or application area this item is intended for, e.g., medical, finance, NLP.",
             "owl:cardinality": "many"
           },
-          "m4ml:dataSplits": {
+          "dataSplits": {
             "description": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
             "owl:cardinality": "one"
           },
-          "m4ml:modality": {
+          "modality": {
             "description": "The modality/modalities of the input data usedby the model (e.g., text, image, audio, video, tabular, multimodal).",
             "owl:cardinality": "many"
           },
-          "m4ml:modelArchitecture": {
+          "modelArchitecture": {
             "description": "The model’s overall design, describing both its general approach and the specific implementation or variant used (e.g., BERT-base, ResNet-50, XGBoost, Graph Attention Network).",
             "owl:cardinality": "one"
           },
-          "m4ml:modelCategory": {
+          "modelCategory": {
             "description": "Category of this ML model (e.g., Supervised, Unsupervised, Semi-supervised, Reinforcement), learning architecture (e.g., CNN, transformer), underlying algorithm (e.g., logistic regression, random forest, LLM).",
             "owl:cardinality": "many"
           },
-          "m4ml:parameterCount": {
+          "parameterCount": {
             "description": "Number of parameters in the model, typically expressed as a size indicator (e.g., 7B, 14B), representing the model’s scale and capacity.",
             "owl:cardinality": "one"
           },
-          "m4ml:sourcePlatform": {
+          "sourcePlatform": {
             "description": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
             "owl:cardinality": "one"
           },
-          "m4ml:supportedLanguages": {
+          "supportedLanguages": {
             "description": "Natural languages supported by the model. Please use one of the language codes from the IETF BCP 47 standard (http://tools.ietf.org/html/bcp47)",
             "owl:cardinality": "many"
           },
-          "m4ml:trainingData": {
+          "trainingData": {
             "description": "Dataset used for training the model.",
             "owl:cardinality": "many"
           },
@@ -210,8 +209,8 @@
           }
         },
         "required": [
-          "codemeta:readme",
-          "m4ml:sourcePlatform",
+          "readme",
+          "sourcePlatform",
           "abstract",
           "dateCreated",
           "dateModified",
@@ -223,14 +222,14 @@
           "url"
         ],
         "recommended": [
-          "m4ml:adaptationTechniques",
-          "m4ml:applicationDomain",
-          "m4ml:dataSplits",
-          "m4ml:modality",
-          "m4ml:modelArchitecture",
-          "m4ml:parameterCount",
-          "m4ml:supportedLanguages",
-          "m4ml:trainingData",
+          "adaptationTechniques",
+          "applicationDomain",
+          "dataSplits",
+          "modality",
+          "modelArchitecture",
+          "parameterCount",
+          "supportedLanguages",
+          "trainingData",
           "mlTask",
           "sharedBy",
           "citation",
@@ -239,7 +238,7 @@
           "sameAs"
         ],
         "optional": [
-          "m4ml:modelCategory",
+          "modelCategory",
           "ethicalSocial",
           "evaluatedOn",
           "hasCO2eEmissions",
@@ -248,9 +247,9 @@
           "modelRisksBiasLimitations",
           "usageInstructions",
           "distribution",
-          "codemeta:referencePublication",
+          "referencePublication",
           "releaseNotes",
-          "codemeta:developmentStatus",
+          "developmentStatus",
           "author",
           "conditionsOfAccess",
           "datePublished",
@@ -264,282 +263,6 @@
       },
       "schemaVersion": [
         "https://schema.org/docs/releases.html#v30.1"
-      ]
-    },
-    {
-      "@id": "codemeta:readme",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Link to software Readme file.",
-      "rdfs:label": "codemeta:readme",
-      "domainIncludes": {
-        "@id": "fair4ml:MLModel"
-      },
-      "rangeIncludes": [
-        {
-          "@id": "URL"
-        }
-      ]
-    },
-    {
-      "@id": "distribution",
-      "@type": "rdf:Property",
-      "rdfs:comment": "A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example.",
-      "rdfs:label": "distribution",
-      "domainIncludes": {
-        "@id": "fair4ml:MLModel"
-      },
-      "rangeIncludes": [
-        {
-          "@id": "DataDownload"
-        }
-      ]
-    },
-    {
-      "@id": "codemeta:referencePublication",
-      "@type": "rdf:Property",
-      "rdfs:comment": "An academic publication related to the software.",
-      "rdfs:label": "codemeta:referencePublication",
-      "domainIncludes": {
-        "@id": "fair4ml:MLModel"
-      },
-      "rangeIncludes": [
-        {
-          "@id": "ScholarlyArticle"
-        }
-      ]
-    },
-    {
-      "@id": "releaseNotes",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Description of what changed in this version.",
-      "rdfs:label": "releaseNotes",
-      "domainIncludes": {
-        "@id": "fair4ml:MLModel"
-      },
-      "rangeIncludes": [
-        {
-          "@id": "Text"
-        },
-        {
-          "@id": "URL"
-        }
-      ]
-    },
-    {
-      "@id": "codemeta:developmentStatus",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Description of development status, e.g. Active, inactive, suspended. See repostatus.org.",
-      "rdfs:label": "codemeta:developmentStatus",
-      "domainIncludes": {
-        "@id": "fair4ml:MLModel"
-      },
-      "rangeIncludes": [
-        {
-          "@id": "Text"
-        },
-        {
-          "@id": "DefinedTerm"
-        },
-        {
-          "@id": "URL"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:MLModel",
-      "@type": "rdfs:Class",
-      "rdfs:comment": "Class to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Equivalent class to fair4ml:MLModel.</h4><p>Used here only to make schema visualization possible in DDE. The same class fair4ml:MLModel is used, we only add some properties. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
-      "rdfs:label": "MLModel",
-      "rdfs:subClassOf": {
-        "@id": "schema:CreativeWork"
-      },
-      "owl:equivalentClass": { 
-        "@id": "fair4ml:MLModel"
-      },
-      "schemaVersion": [
-        "https://schema.org/docs/releases.html#v30.1"
-      ]
-    },
-    {
-      "@id": "m4ml:sourcePlatform",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
-      "rdfs:label": "sourcePlatform",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:WebSite"
-        },
-        {
-          "@id": "schema:URL"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:modelArchitecture",
-      "@type": "rdf:Property",
-      "rdfs:comment": "The model’s overall design, describing both its general approach and the specific implementation or variant used (e.g., BERT-base, ResNet-50, XGBoost, Graph Attention Network).",
-      "rdfs:label": "modelArchitecture",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:DefinedTerm"
-        },
-        {
-          "@id": "schema:URL"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:modality",
-      "@type": "rdf:Property",
-      "rdfs:comment": "The modality/modalities of the input data usedby the model (e.g., text, image, audio, video, tabular, multimodal).",
-      "rdfs:label": "modality",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:DefinedTerm"
-        },
-        {
-          "@id": "schema:URL"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:applicationDomain",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Subject-matter or application area this item is intended for, e.g., medical, finance, NLP.",
-      "rdfs:label": "applicationDomain",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:DefinedTerm"
-        },
-        {
-          "@id": "schema:URL"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:supportedLanguages",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Natural languages supported by the model. Please use one of the language codes from the IETF BCP 47 standard (http://tools.ietf.org/html/bcp47).",
-      "rdfs:label": "supportedLanguages",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:Language"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:parameterCount",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Number of parameters in the model, typically expressed as a size indicator (e.g., 7B, 14B), representing the model’s scale and capacity.",
-      "rdfs:label": "parameterCount",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:trainingData",
-      "@type": "rdf:Property",
-      "rdfs:comment": "Dataset used for training the model.",
-      "rdfs:label": "trainingData",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Dataset"
-        },
-        {
-          "@id": "cr:Dataset"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:dataSplits",
-      "@type": "rdf:Property",
-      "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
-      "rdfs:label": "dataSplits",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:PropertyValue"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:adaptationTechniques",
-      "@type": "rdf:Property",
-      "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
-      "rdfs:label": "adaptationTechniques",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:DefinedTerm"
-        }
-      ]
-    },
-    {
-      "@id": "m4ml:modelCategory",
-      "@type": "rdf:Property",
-      "rdfs:comment": "The high‑level learning paradigm the model uses. e.g., supervised, unsupervised, semi-supervised, self-supervised, reinforcement-learning, other (optional with free-text explanation).",
-      "rdfs:label": "modelCategory",
-      "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
-      },
-      "schema:rangeIncludes": [
-        {
-          "@id": "schema:Text"
-        },
-        {
-          "@id": "schema:DefinedTerm"
-        },
-        {
-          "@id": "schema:URL"
-        }
       ]
     }
   ]
