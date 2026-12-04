@@ -13,7 +13,7 @@
     {
       "@id": "m4mltest:MLModel",
       "@type": "rdfs:Class",
-      "rdfs:comment": "Class to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Used here only to make schema visualization possible in DDE. The same class fair4ml:MLModel is used, we only add some properties. FAIR4ML official schema at https://w3id.org/fair4ml</h4>",
+      "rdfs:comment": "Class to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Equivalent class to fair4ml:MLModel.</h4><p>Used here only to make schema visualization possible in DDE. The same class fair4ml:MLModel is used, we only add some properties. FAIR4ML official schema at https://w3id.org/fair4ml</p>",
       "rdfs:label": "MLModel",
       "rdfs:subClassOf": {
         "@id": "schema:CreativeWork"
