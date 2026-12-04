@@ -1,0 +1,348 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "schema": "http://schema.org/",
+    "codemeta": "https://w3id.org/codemeta/terms/",
+    "cr": "http://mlcommons.org/croissant/",
+    "fair4ml": "https://discovery.biothings.io/ns/fair4ml/",
+    "m4ml": "https://discovery.biothings.io/ns/m4ml/",
+    "m4mlProfile": "https://discovery.biothings.io/ns/m4mlProfile/"
+  },
+  "@graph": [
+    {
+      "@id": "m4mlProfile:MLModel",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "Profile to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Profile for class fair4ml:MLModel.</h4><p>Profile provided here only to make schema visualization possible in DDE. The profile adds marginality and cardinality rules. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
+      "rdfs:label": "MLModel",
+      "rdfs:subClassOf": {
+        "@id": "fair4ml:MLModel"
+      },
+      "$validation": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "codemeta:readme": {
+            "description": "Link to software Readme file.",
+            "owl:cardinality": "one"
+          },
+          "distribution": {
+            "description": "A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example.",
+            "owl:cardinality": "many"
+          },
+          "codemeta:referencePublication": {
+            "description": "An academic publication related to the software.",
+            "owl:cardinality": "many"
+          },
+          "releaseNotes": {
+            "description": "Description of what changed in this version.",
+            "owl:cardinality": "one"
+          },
+          "codemeta:developmentStatus": {
+            "description": "Description of development status, e.g. Active, inactive, suspended. See repostatus.org.",
+            "owl:cardinality": "one"
+          },
+          "m4ml:adaptationTechniques": {
+            "description": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training)..",
+            "owl:cardinality": "many"
+          },
+          "m4ml:applicationDomain": {
+            "description": "Subject-matter or application area this item is intended for, e.g., medical, finance, NLP.",
+            "owl:cardinality": "many"
+          },
+          "m4ml:dataSplits": {
+            "description": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
+            "owl:cardinality": "one"
+          },
+          "m4ml:modality": {
+            "description": "The modality/modalities of the input data usedby the model (e.g., text, image, audio, video, tabular, multimodal).",
+            "owl:cardinality": "many"
+          },
+          "m4ml:modelArchitecture": {
+            "description": "The model’s overall design, describing both its general approach and the specific implementation or variant used (e.g., BERT-base, ResNet-50, XGBoost, Graph Attention Network).",
+            "owl:cardinality": "one"
+          },
+          "m4ml:modelCategory": {
+            "description": "Category of this ML model (e.g., Supervised, Unsupervised, Semi-supervised, Reinforcement), learning architecture (e.g., CNN, transformer), underlying algorithm (e.g., logistic regression, random forest, LLM).",
+            "owl:cardinality": "many"
+          },
+          "m4ml:parameterCount": {
+            "description": "Number of parameters in the model, typically expressed as a size indicator (e.g., 7B, 14B), representing the model’s scale and capacity.",
+            "owl:cardinality": "one"
+          },
+          "m4ml:sourcePlatform": {
+            "description": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
+            "owl:cardinality": "one"
+          },
+          "m4ml:supportedLanguages": {
+            "description": "Natural languages supported by the model. Please use one of the language codes from the IETF BCP 47 standard (http://tools.ietf.org/html/bcp47)",
+            "owl:cardinality": "many"
+          },
+          "m4ml:trainingData": {
+            "description": "Dataset used for training the model.",
+            "owl:cardinality": "many"
+          },
+          "abstract": {
+            "description": "An abstract is a short description that summarizes a [[CreativeWork]].",
+            "owl:cardinality": "one"
+          },
+          "author": {
+            "description": "The author of this content or rating. Please note that author is special in that HTML 5 provides a special mechanism for indicating authorship via the rel tag. That is equivalent to this and may be used interchangeably.",
+            "owl:cardinality": "many"
+          },
+          "citation": {
+            "description": "A citation or reference to another creative work, such as another publication, web page, scholarly article, etc.",
+            "owl:cardinality": "many"
+          },
+          "conditionsOfAccess": {
+            "description": "Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an [[ArchiveComponent]] held by an [[ArchiveOrganization]]. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language.\\n\\nFor example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". ",
+            "owl:cardinality": "one"
+          },
+          "dateCreated": {
+            "description": "The date on which the CreativeWork was created or the item was added to a DataFeed.",
+            "owl:cardinality": "one"
+          },
+          "dateModified": {
+            "description": "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed.",
+            "owl:cardinality": "one"
+          },
+          "datePublished": {
+            "description": "Date of first publication or broadcast. For example the date a [[CreativeWork]] was broadcast or a [[Certification]] was issued.",
+            "owl:cardinality": "one"
+          },
+          "discussionUrl": {
+            "description": "A link to the page containing the comments of the CreativeWork.",
+            "owl:cardinality": "one"
+          },
+          "funding": {
+            "description": "A [[Grant]] that directly or indirectly provide funding or sponsorship for this item. See also [[ownershipFundingInfo]].",
+            "owl:cardinality": "many"
+          },
+          "inLanguage": {
+            "description": "The language of the content or performance or used in an action. Please use one of the language codes from the [IETF BCP 47 standard](http://tools.ietf.org/html/bcp47). See also [[availableLanguage]].",
+            "owl:cardinality": "many"
+          },
+          "isAccessibleForFree": {
+            "description": "A flag to signal that the item, event, or place is accessible for free.",
+            "owl:cardinality": "one"
+          },
+          "isBasedOn": {
+            "description": "A resource from which this work is derived or from which it is a modification or adaptation.",
+            "owl:cardinality": "many"
+          },
+          "keywords": {
+            "description": "Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property.",
+            "owl:cardinality": "many"
+          },
+          "license": {
+            "description": "A license document that applies to this content, typically indicated by URL.",
+            "owl:cardinality": "one"
+          },
+          "maintainer": {
+            "description": "A maintainer of a [[Dataset]], software package ([[SoftwareApplication]]), or other [[Project]]. A maintainer is a [[Person]] or [[Organization]] that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on \"upstream\" sources. When [[maintainer]] is applied to a specific version of something e.g. a particular version or packaging of a [[Dataset]], it is always  possible that the upstream source has a different maintainer. The [[isBasedOn]] property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work.\n      ",
+            "owl:cardinality": "many"
+          },
+          "version": {
+            "description": "The version of the CreativeWork embodied by a specified resource.",
+            "owl:cardinality": "one"
+          },
+          "description": {
+            "description": "A description of the item.",
+            "owl:cardinality": "one"
+          },
+          "identifier": {
+            "description": "The identifier property represents any kind of identifier for any kind of [[Thing]], such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See [background notes](/docs/datamodel.html#identifierBg) for more details.\n        ",
+            "owl:cardinality": "many"
+          },
+          "mainEntityOfPage": {
+            "description": "Indicates a page (or other CreativeWork) for which this thing is the main entity being described. See [background notes](/docs/datamodel.html#mainEntityBackground) for details.",
+            "owl:cardinality": "one"
+          },
+          "name": {
+            "description": "The name of the item.",
+            "owl:cardinality": "one"
+          },
+          "sameAs": {
+            "description": "URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.",
+            "owl:cardinality": "many"
+          },
+          "url": {
+            "description": "URL of the item.",
+            "owl:cardinality": "many"
+          },
+          "ethicalSocial": {
+            "description": "Considerations with respect to ethical and social aspects.",
+            "owl:cardinality": "one"
+          },
+          "evaluatedOn": {
+            "description": "Dataset used for evaluating the model. The dataset used for evaluation may not have been part of the train/test/validation (e.g., a benchmark, extrinsic validation).",
+            "owl:cardinality": "many"
+          },
+          "hasCO2eEmissions": {
+            "description": "Amount of CO2 equivalent emissions produced by training the model. The unit should be included in the field (e.g., 10 tonnes).",
+            "owl:cardinality": "one"
+          },
+          "intendedUse": {
+            "description": "Purpose and intended use stated to enable users to make a decision as to the suitability of this creative work (e.g., lab protocol, machine learning model, software) to their experimental problem or own use case.",
+            "owl:cardinality": "one"
+          },
+          "legal": {
+            "description": "Considerations with respect to legal aspects.",
+            "owl:cardinality": "one"
+          },
+          "mlTask": {
+            "description": "ML task addressed by this ML software or model (e.g., binary classification).",
+            "owl:cardinality": "many"
+          },
+          "modelRisksBiasLimitations": {
+            "description": "Description of the risks and biases of the model, in a human-readable manner.",
+            "owl:cardinality": "one"
+          },
+          "sharedBy": {
+            "description": "Person or Organization who shared the model online (e.g., uploading it to HuggingFace).",
+            "owl:cardinality": "one"
+          },
+          "usageInstructions": {
+            "description": "Description of the instructions needed to run the model (e.g., to do inference on a task). Code snippets may be used for illustration.",
+            "owl:cardinality": "one"
+          }
+        },
+        "required": [
+          "codemeta:readme",
+          "m4ml:sourcePlatform",
+          "abstract",
+          "dateCreated",
+          "dateModified",
+          "inLanguage",
+          "keywords",
+          "description",
+          "identifier",
+          "name",
+          "url"
+        ],
+        "recommended": [
+          "m4ml:adaptationTechniques",
+          "m4ml:applicationDomain",
+          "m4ml:dataSplits",
+          "m4ml:modality",
+          "m4ml:modelArchitecture",
+          "m4ml:parameterCount",
+          "m4ml:supportedLanguages",
+          "m4ml:trainingData",
+          "mlTask",
+          "sharedBy",
+          "citation",
+          "isBasedOn",
+          "license",
+          "sameAs"
+        ],
+        "optional": [
+          "m4ml:modelCategory",
+          "ethicalSocial",
+          "evaluatedOn",
+          "hasCO2eEmissions",
+          "intendedUse",
+          "legal",
+          "modelRisksBiasLimitations",
+          "usageInstructions",
+          "distribution",
+          "codemeta:referencePublication",
+          "releaseNotes",
+          "codemeta:developmentStatus",
+          "author",
+          "conditionsOfAccess",
+          "datePublished",
+          "discussionUrl",
+          "funding",
+          "isAccessibleForFree",
+          "maintainer",
+          "version",
+          "mainEntityOfPage"
+        ]
+      },
+      "schemaVersion": [
+        "https://schema.org/docs/releases.html#v30.1"
+      ]
+    },
+    {
+      "@id": "codemeta:readme",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Link to software Readme file.",
+      "rdfs:label": "codemeta:readme",
+      "domainIncludes": {
+        "@id": "fair4ml:MLModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "URL"
+        }
+      ]
+    },
+    {
+      "@id": "distribution",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example.",
+      "rdfs:label": "distribution",
+      "domainIncludes": {
+        "@id": "fair4ml:MLModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "DataDownload"
+        }
+      ]
+    },
+    {
+      "@id": "codemeta:referencePublication",
+      "@type": "rdf:Property",
+      "rdfs:comment": "An academic publication related to the software.",
+      "rdfs:label": "codemeta:referencePublication",
+      "domainIncludes": {
+        "@id": "fair4ml:MLModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "ScholarlyArticle"
+        }
+      ]
+    },
+    {
+      "@id": "releaseNotes",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Description of what changed in this version.",
+      "rdfs:label": "releaseNotes",
+      "domainIncludes": {
+        "@id": "fair4ml:MLModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "Text"
+        },
+        {
+          "@id": "URL"
+        }
+      ]
+    },
+    {
+      "@id": "codemeta:developmentStatus",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Description of development status, e.g. Active, inactive, suspended. See repostatus.org.",
+      "rdfs:label": "codemeta:developmentStatus",
+      "domainIncludes": {
+        "@id": "fair4ml:MLModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "Text"
+        },
+        {
+          "@id": "DefinedTerm"
+        },
+        {
+          "@id": "URL"
+        }
+      ]
+    }
+  ]
+}
