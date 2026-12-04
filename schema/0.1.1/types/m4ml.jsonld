@@ -7,7 +7,7 @@
     "codemeta": "https://w3id.org/codemeta/terms/",
     "cr": "http://mlcommons.org/croissant/",
     "fair4ml": "https://discovery.biothings.io/ns/fair4ml/",
-    "m4mltest": "https://discovery.biothings.io/ns/m4mltest"
+    "m4mltest": "https://discovery.biothings.io/ns/m4mltest/"
   },
   "@graph": [
     {
