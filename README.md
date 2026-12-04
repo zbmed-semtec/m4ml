@@ -1,5 +1,6 @@
 # Metadata for Machine Learning (m4ml)
-![maintenance-status](https://img.shields.io/badge/maintenance-deprecated-red.svg)
+
+[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) 
 
 A data repository to store ML-related metadata crosswalks and a metadata schema based on schema.org
 
