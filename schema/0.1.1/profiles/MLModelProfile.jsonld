@@ -16,9 +16,10 @@
       "@type": "rdfs:Class",
       "rdfs:comment": "Profile to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Profile for class fair4ml:MLModel.</h4><p>Profile provided here only to make schema visualization possible in DDE. The profile adds marginality and cardinality rules. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
       "rdfs:label": "MLModel",
-      "rdfs:subClassOf": {
-        "@id": "fair4ml:MLModel"
-      },
+      "rdfs:subClassOf": [
+        {"@id": "fair4ml:MLModel"},
+        {"@id": "m4ml:MLModel"}
+      ],
       "$validation": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
