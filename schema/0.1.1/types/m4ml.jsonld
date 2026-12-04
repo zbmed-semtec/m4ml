@@ -7,11 +7,11 @@
     "codemeta": "https://w3id.org/codemeta/terms/",
     "cr": "http://mlcommons.org/croissant/",
     "fair4ml": "https://discovery.biothings.io/ns/fair4ml/",
-    "m4ml": "https://discovery.biothings.io/ns/m4ml/"
+    "m4mltest": "https://discovery.biothings.io/ns/m4mltest/"
   },
   "@graph": [
     {
-      "@id": "m4ml:MLModel",
+      "@id": "m4mltest:MLModel",
       "@type": "rdfs:Class",
       "rdfs:comment": "Class to represent Machine Learning models that can be run for some task (e.g., those available in HuggingFace). A Machine Learning model may have more than one model distribution.\n<h4>Equivalent class to fair4ml:MLModel.</h4><p>Used here only to make schema visualization possible in DDE. The same class fair4ml:MLModel is used, we only add some properties. FAIR4ML official schema at <a href='https://w3id.org/fair4ml' target='_blank'>https://w3id.org/fair4ml</a></p>",
       "rdfs:label": "MLModel",
@@ -26,12 +26,12 @@
       ]
     },
     {
-      "@id": "m4ml:sourcePlatform",
+      "@id": "m4mltest:sourcePlatform",
       "@type": "rdf:Property",
       "rdfs:comment": "Platform from which the (meta)data is extracted, should specify the data source as text and the website URL (eg: HuggingFace, AI4Life)",
       "rdfs:label": "sourcePlatform",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -46,12 +46,12 @@
       ]
     },
     {
-      "@id": "m4ml:modelArchitecture",
+      "@id": "m4mltest:modelArchitecture",
       "@type": "rdf:Property",
       "rdfs:comment": "The model’s overall design, describing both its general approach and the specific implementation or variant used (e.g., BERT-base, ResNet-50, XGBoost, Graph Attention Network).",
       "rdfs:label": "modelArchitecture",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -66,12 +66,12 @@
       ]
     },
     {
-      "@id": "m4ml:modality",
+      "@id": "m4mltest:modality",
       "@type": "rdf:Property",
       "rdfs:comment": "The modality/modalities of the input data usedby the model (e.g., text, image, audio, video, tabular, multimodal).",
       "rdfs:label": "modality",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -86,12 +86,12 @@
       ]
     },
     {
-      "@id": "m4ml:applicationDomain",
+      "@id": "m4mltest:applicationDomain",
       "@type": "rdf:Property",
       "rdfs:comment": "Subject-matter or application area this item is intended for, e.g., medical, finance, NLP.",
       "rdfs:label": "applicationDomain",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -106,12 +106,12 @@
       ]
     },
     {
-      "@id": "m4ml:supportedLanguages",
+      "@id": "m4mltest:supportedLanguages",
       "@type": "rdf:Property",
       "rdfs:comment": "Natural languages supported by the model. Please use one of the language codes from the IETF BCP 47 standard (http://tools.ietf.org/html/bcp47)",
       "rdfs:label": "supportedLanguages",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -123,12 +123,12 @@
       ]
     },
     {
-      "@id": "m4ml:parameterCount",
+      "@id": "m4mltest:parameterCount",
       "@type": "rdf:Property",
       "rdfs:comment": "Number of parameters in the model, typically expressed as a size indicator (e.g., 7B, 14B), representing the model’s scale and capacity.",
       "rdfs:label": "parameterCount",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -137,12 +137,12 @@
       ]
     },
     {
-      "@id": "m4ml:trainingData",
+      "@id": "m4mltest:trainingData",
       "@type": "rdf:Property",
       "rdfs:comment": "Dataset used for training the model.",
       "rdfs:label": "trainingData",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -154,12 +154,12 @@
       ]
     },
     {
-      "@id": "m4ml:dataSplits",
+      "@id": "m4mltest:dataSplits",
       "@type": "rdf:Property",
       "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training).",
       "rdfs:label": "dataSplits",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -171,12 +171,12 @@
       ]
     },
     {
-      "@id": "m4ml:adaptationTechniques",
+      "@id": "m4mltest:adaptationTechniques",
       "@type": "rdf:Property",
       "rdfs:comment": "The exact way a pretrained/base model is adapted.  Common examples: feature_extraction: freeze base model, train only a new output head; full_finetune: update all model weights; partial_finetune: update only some layers; lora / adapters: keep base mostly frozen, train small extra modules; prompt_tuning: train only prompt embeddings (mostly for LLMs); none: no adaptation (typically from-scratch training)..",
       "rdfs:label": "adaptationTechniques",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
@@ -188,12 +188,12 @@
       ]
     },
     {
-      "@id": "m4ml:modelCategory",
+      "@id": "m4mltest:modelCategory",
       "@type": "rdf:Property",
       "rdfs:comment": "The high‑level learning paradigm the model uses. e.g., supervised, unsupervised, semi-supervised, self-supervised, reinforcement-learning, other (optional with free-text explanation).",
       "rdfs:label": "modelCategory",
       "schema:domainIncludes": {
-        "@id": "m4ml:MLModel"
+        "@id": "m4mltest:MLModel"
       },
       "schema:rangeIncludes": [
         {
