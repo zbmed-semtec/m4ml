@@ -23,7 +23,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
-          "readme": {
+          "codemeta:readme": {
             "description": "Link to software Readme file.",
             "owl:cardinality": "one"
           },
@@ -209,7 +209,7 @@
           }
         },
         "required": [
-          "readme",
+          "codemeta:readme",
           "sourcePlatform",
           "abstract",
           "dateCreated",
